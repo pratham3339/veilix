@@ -67,12 +67,13 @@ function maskPhone(value: string): string {
   const digits = value.replace(/\D/g, '');
   if (digits.length < 4) return 'XXXXXX';
   // Re-apply original separators roughly: preserve structure but mask digits
+  // Preserve last 3 digits per spec: 9876543210 → XXXXXXX210
   let result = '';
   let digitIdx = 0;
   for (const ch of value) {
     if (/\d/.test(ch)) {
       const posFromEnd = digits.length - 1 - digitIdx;
-      result += posFromEnd < 4 ? ch : 'X';
+      result += posFromEnd < 3 ? ch : 'X';
       digitIdx += 1;
     } else {
       result += ch;

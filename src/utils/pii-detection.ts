@@ -139,9 +139,9 @@ const PAN_REGEX = /\b[A-Z]{5}[0-9]{4}[A-Z]\b/g;
 const DIGIT_RUN_REGEX = /\b[\d\s-]{12,19}\b/g;
 
 // Indian mobile: optional +91 / 91 / 0 prefix, then 10-digit mobile starting
-// with 6-9. Allows spaces, dashes, dots as separators.
+// with 6-9. Supports 3-3-4 and 5-5 digit grouping with spaces/dashes.
 const INDIAN_PHONE_REGEX =
-  /(?:\+?91[\s\-]?)?[6-9]\d{2}[\s\-]?\d{3}[\s\-]?\d{4}\b/g;
+  /(?:\+?91[\s\-]?)?(?:0)?[6-9]\d{2}[\s\-]?\d{3}[\s\-]?\d{4}\b|(?:\+?91[\s\-]?)?(?:0)?[6-9]\d{4}[\s\-]?\d{5}\b/g;
 
 // IPv4 candidate pattern (loose, validated strictly after)
 const IPV4_CANDIDATE_REGEX = /\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/g;
